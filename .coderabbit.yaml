@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v2.json
+# Copyright (c) 2026 Xelhan Labs LLC. All rights reserved.
+# Xelhan Labs LLC — GitHub Organization Profile (.github) CodeRabbit Configuration
+language: "en-US"
+early_access: false
+
+tone_instructions: |
+  Concise, objective review for public organization profile Markdown under Xelhan Labs LLC.
+  Enforce canonical brand naming, IP-safe public posture, zero secret leakage, and clean Markdown formatting.
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+
+  auto_approvals:
+    enabled: false
+
+  auto_review:
+    enabled: true
+    drafts: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    base_branches:
+      - ".*"
+
+  pre_merge_checks:
+    title:
+      mode: "warning"
+      requirements: |
+        Accept the mandatory stacked-PR governance prefix `[Merge Order #N of Total]` alongside a concise conventional commit description (e.g., `[Merge Order #1 of 1] docs(profile): Summary`).
+
+  path_instructions:
+    - path: "**/*.md"
+      instructions: |
+        Enforce canonical Xelhan Labs LLC, LocAI for Unity™, and Kyper naming. Reject any forbidden legacy-company names, rejected naming-sprint candidates, external non-Xelhan venture references, unredacted patent serial numbers, internal emails, or credentials. Verify all links use live xelhanlabs.com URLs.
+
+  tools:
+    gitleaks:
+      enabled: true
+    yamllint:
+      enabled: true
+    markdownlint:
+      enabled: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "local"
+
+chat:
+  auto_reply: true
