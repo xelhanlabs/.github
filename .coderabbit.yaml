@@ -36,7 +36,7 @@ reviews:
   path_instructions:
     - path: "**/*.md"
       instructions: |
-        Enforce canonical Xelhan Labs LLC, LocAI for Unity™, and Kyper naming. Reject forbidden legacy or external names (SW Development AI, X-Ventures, GRAXIA, VideoFlow-Studio), unredacted patent serial numbers, internal emails, or credentials. Verify all links use live xelhanlabs.com URLs.
+        Enforce canonical Xelhan Labs LLC, LocAI for Unity™, and Kyper naming. Reject any forbidden legacy-company names, rejected naming-sprint candidates, external non-Xelhan venture references, unredacted patent serial numbers, internal emails, or credentials. Verify all links use live xelhanlabs.com URLs.
 
   tools:
     gitleaks:
